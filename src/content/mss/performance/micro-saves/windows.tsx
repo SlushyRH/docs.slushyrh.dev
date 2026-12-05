@@ -1,4 +1,4 @@
-import { Heading, Table, TableHeader, TableHead, TableBody, TableCell, TableRow, Alert } from "@/components/ui";
+import { Paragraph, Heading, Table, TableHeader, TableHead, TableBody, TableCell, TableRow, Alert } from "@/components/ui";
 import { List } from "@/components/ui/list";
 import type { DocPageMeta } from "@/lib/types";
 
@@ -35,11 +35,17 @@ function Content() {
   return (
     <>
       <Heading>Micro Saves (Windows)</Heading>
+
+      <Heading size="h2">Test Environment</Heading>
       <List type="unordered">
         <span><strong>CPU:</strong> Intel Core i5-9600K @ 3.70GHz</span>
         <span><strong>RAM:</strong> 32 GB</span>
         <span><strong>OS:</strong> Windows 11</span>
       </List>
+
+      <Paragraph>
+        The tables below show micro-save performance across serializers for both Mono and IL2CPP runtimes over 100 test iterations.
+      </Paragraph>
 
       <Heading size="h2">Performance Results (Mono)</Heading>
       <ResultsTable
@@ -58,17 +64,17 @@ function Content() {
           ["XML Serializer", "431.98", "4.68", "103.60", "4.30", "0.24"],
         ]}
       />
-      
+
       <Alert type="info" noMargin>
         <strong>Note:</strong> To calculate the exact overhead per frame, execution times and GC allocations from the Unity Test Runner should be divided by the 100 iterations performed during the test.
       </Alert>
     </>
-  )
+  );
 }
 
 export const page: DocPageMeta = {
-  label: 'Windows',
-  section: 'overview',
+  label: "Windows",
+  section: "overview",
   order: 1,
   Content: Content,
-}
+};
